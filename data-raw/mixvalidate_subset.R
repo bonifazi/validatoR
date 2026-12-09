@@ -1,12 +1,12 @@
 # Build the fixture for read_mixvalidate(): a subset of a MiXValidate run.
-# 
+#
 # Usage: source once from within /validatoR package root to rebuild the files in inst/extdata/mixvalidate/ that are used by the tests.
 #
 # Source: LogValidationData.txt of the pedigree BLUP run (run_mixvalidate_pblup)
 # in other_files/sim_2pops_exchange/mixblup_run/, with two traits (ww_pop1 and
 # ww_pop2) and 30000 animals per trait, 15000 of them with records. The
 # variance components come from param.par of the same simulation.
-# 
+#
 # The files in inst/extdata/mixvalidate/ are the reference copy used by the tests.
 # Rerun this script only to rebuild them, and only with the source file
 # that has the md5 below. Run it from the package root.
@@ -74,8 +74,8 @@ rownames(subset_data) <- NULL
 
 # 6. write the headers, the empty lines and the lines of the chosen animals
 keep <- rep(TRUE, length(lines)) # start by keeping everything
-keep[source_data$line] <- FALSE  # drop all the data lines, i.e., keep the headers and empty lines only
-keep[subset_data$line] <- TRUE   # bring back the data lines only for the chosen animals
+keep[source_data$line] <- FALSE # drop all the data lines, i.e., keep the headers and empty lines only
+keep[subset_data$line] <- TRUE # bring back the data lines only for the chosen animals
 dir.create(out_dir, recursive = TRUE, showWarnings = FALSE)
 out_file <- file.path(out_dir, "LogValidationData.txt")
 writeLines(lines[keep], out_file)
