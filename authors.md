@@ -8,7 +8,7 @@
 ## Citation
 
 Source:
-[`DESCRIPTION`](https://github.com/bonifazi/validatoR/blob/main/DESCRIPTION)
+[`DESCRIPTION`](https://github.com/bonifazi/validatoR/blob/v0.0.10-beta/DESCRIPTION)
 
 Bonifazi R (2026). *validatoR: Validation of (Genomic) Prediction
 Models*. R package version 0.0.10,
