@@ -6,6 +6,8 @@
 \alias{validatoR-package}
 \title{validatoR: Validation of (Genomic) Prediction Models}
 \description{
+\if{html}{\figure{logo.png}{options: style='float: right' alt='logo' width='120'}}
+
 Tools for validating (genomic) prediction models in animal breeding.
 }
 \seealso{
