@@ -1,9 +1,10 @@
-# validatoR (development version)
+# validatoR 0.0.10
 
 ## Breaking changes
 - renamed `average_F` to `average_inbreeding` in `validate_lr()`, also in its `stats` table
 
 ## New features
+- added `read_mixvalidate()` to read the `LogValidationData.txt` file of MiXValidate
 - added `validate_lr_by_group()` to validate several groups of animals in one call
 - added `group` and `plot_subgroups` to `validate_prediction()`
 
@@ -24,11 +25,13 @@
 - added alt-text to the figures in the README and the vignette
 - clarified in the vignette what each statistic is expected to be
 - added the formulas of the LR statistics to the vignette, with the formula of the accuracy of the partial EBVs as in Bonifazi et al. (2022)
+- added the logo to the README and the website
 
 ## Internal
 - added tests for error messages and `ncpus`
 - added tests for the by-group functions
 - added GitHub issue templates
+- added a subset of a MiXValidate run in `inst/extdata/mixvalidate/`, built by `data-raw/mixvalidate_subset.R`, for the example and the tests
 
 # validatoR 0.0.9
 
