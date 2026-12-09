@@ -23,6 +23,8 @@ navbar:
       href: https://github.com/bonifazi/validatoR/releases
 
 reference:
+  - title: Read MiXBLUP output
+    contents: read_mixvalidate
   - title: Rebase EBVs
     contents: rebase_ebv
   - title: Validate predictions

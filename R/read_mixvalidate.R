@@ -29,6 +29,25 @@
 #' If you want to reproduce the first table in `MiXBLUP.log` you will need to
 #' keep those records with `n_records >= 1`.
 #'
+#' @examples
+#' # read the subset of a MiXValidate run that ships with the package
+#' file <- system.file(
+#'   "extdata", "mixvalidate", "LogValidationData.txt",
+#'   package = "validatoR"
+#' )
+#' ebv <- read_mixvalidate(file)
+#' head(ebv)
+#'
+#' # validate the animals with records of one trait
+#' rows <- ebv[ebv$trait == "ww_pop1" & ebv$n_records >= 1L, ]
+#' res <- validate_lr(
+#'   rows[, c("id", "partial")],
+#'   rows[, c("id", "whole")],
+#'   var_a = 300,
+#'   average_inbreeding = 0
+#' )
+#' res$stats
+#'
 #' @export
 read_mixvalidate <- function(file) {
   # check the path to the file
