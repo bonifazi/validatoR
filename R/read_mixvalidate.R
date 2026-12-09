@@ -27,7 +27,7 @@
 #' `n_records` is the number of records of the animal itself for individual
 #' validation. Note that animals without records are kept in the output.
 #' If you want to reproduce the first table in `MiXBLUP.log` you will need to
-#' keep those records with `n_records >= 1`.
+#' keep the rows with `n_records >= 1`.
 #'
 #' @examples
 #' # read the subset of a MiXValidate run that ships with the package

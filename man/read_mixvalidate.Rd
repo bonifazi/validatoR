@@ -37,7 +37,7 @@ file does not have this layout.
 \code{n_records} is the number of records of the animal itself for individual
 validation. Note that animals without records are kept in the output.
 If you want to reproduce the first table in \code{MiXBLUP.log} you will need to
-keep those records with \code{n_records >= 1}.
+keep the rows with \code{n_records >= 1}.
 }
 }
 \examples{

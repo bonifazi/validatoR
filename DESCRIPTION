@@ -5,7 +5,8 @@ Authors@R:
     person("Renzo", "Bonifazi", , "renzo.bonifazi@outlook.it", role = c("aut", "cre"),
            comment = c(ORCID = "0000-0002-1794-4708"))
 Description: Tools for validating (genomic) prediction models in animal
-    breeding.
+    breeding: the LR method, validation against a target, rebasing of
+    EBVs, and a reader for the output of MiXValidate.
 License: MIT + file LICENSE
 URL: https://github.com/bonifazi/validatoR, https://bonifazi.github.io/validatoR/
 BugReports: https://github.com/bonifazi/validatoR/issues

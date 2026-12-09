@@ -19,7 +19,7 @@
 ## Documentation
 - documented `inc_acc` as in Bonifazi et al. (2022), with the percentage conversion
 - explained why validatoR and how to install a specific release in the README
-- listed `rebase_ebv()` first in the README and the vignette
+- listed `rebase_ebv()` before the validation functions in the README and the vignette
 - documented validating groups of animals in the README and the vignette
 - added a website with the guide, the help pages and the news, at https://bonifazi.github.io/validatoR/
 - added alt-text to the figures in the README and the vignette
