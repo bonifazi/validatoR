@@ -1,6 +1,6 @@
 # Changelog
 
-## validatoR (development version)
+## validatoR 0.0.10
 
 ### Breaking changes
 
@@ -10,6 +10,9 @@
 
 ### New features
 
+- added
+  [`read_mixvalidate()`](https://bonifazi.github.io/validatoR/reference/read_mixvalidate.md)
+  to read the `LogValidationData.txt` file of MiXValidate
 - added
   [`validate_lr_by_group()`](https://bonifazi.github.io/validatoR/reference/validate_lr_by_group.md)
   to validate several groups of animals in one call
@@ -38,7 +41,7 @@
   README
 - listed
   [`rebase_ebv()`](https://bonifazi.github.io/validatoR/reference/rebase_ebv.md)
-  first in the README and the vignette
+  before the validation functions in the README and the vignette
 - documented validating groups of animals in the README and the vignette
 - added a website with the guide, the help pages and the news, at
   <https://bonifazi.github.io/validatoR/>
@@ -47,12 +50,16 @@
 - added the formulas of the LR statistics to the vignette, with the
   formula of the accuracy of the partial EBVs as in Bonifazi et
   al. (2022)
+- added the logo to the README and the website
 
 ### Internal
 
 - added tests for error messages and `ncpus`
 - added tests for the by-group functions
 - added GitHub issue templates
+- added a subset of a MiXValidate run in `inst/extdata/mixvalidate/`,
+  built by `data-raw/mixvalidate_subset.R`, for the example and the
+  tests
 
 ## validatoR 0.0.9
 

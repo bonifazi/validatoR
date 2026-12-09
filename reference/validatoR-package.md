@@ -1,6 +1,8 @@
 # validatoR: Validation of (Genomic) Prediction Models
 
-Tools for validating (genomic) prediction models in animal breeding.
+Tools for validating (genomic) prediction models in animal breeding: the
+LR method, validation against a target, rebasing of EBVs, and a reader
+for the output of MiXValidate.
 
 ## See also
 

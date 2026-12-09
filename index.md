@@ -39,6 +39,7 @@ analyses, species and traits, and studies.
 
 | You have | Use |
 |:---|:---|
+| The `LogValidationData.txt` file written by MiXValidate, and you want its partial and whole EBVs in R | [`read_mixvalidate()`](https://bonifazi.github.io/validatoR/reference/read_mixvalidate.md) |
 | EBVs on different bases that must be put on the same base before you compare or validate them | [`rebase_ebv()`](https://bonifazi.github.io/validatoR/reference/rebase_ebv.md) |
 | An earlier (“partial”) and a later (“whole”) evaluation of the same animals, and you want the level bias, the dispersion bias, accuracy of the partial EBVs (the LR method), and ratio of accuracies | [`validate_lr()`](https://bonifazi.github.io/validatoR/reference/validate_lr.md) |
 | The same two evaluations, and you want the LR statistics for each group of animals (cohort, herd, sex) in one call | [`validate_lr_by_group()`](https://bonifazi.github.io/validatoR/reference/validate_lr_by_group.md) |
@@ -74,7 +75,7 @@ release give the same version as its tag:
 
 ``` r
 
-pak::pak("bonifazi/validatoR@v0.0.9-beta")
+pak::pak("bonifazi/validatoR@v0.0.10-beta")
 ```
 
 You can also download a file from the Releases page and install it from
@@ -88,10 +89,10 @@ first:
 install.packages("ggplot2")
 
 # source tarball, any system
-install.packages("validatoR_0.0.9.tar.gz", repos = NULL, type = "source")
+install.packages("validatoR_0.0.10.tar.gz", repos = NULL, type = "source")
 
 # binary, Windows only
-install.packages("validatoR_0.0.9.zip", repos = NULL, type = "win.binary")
+install.packages("validatoR_0.0.10.zip", repos = NULL, type = "win.binary")
 ```
 
 ## A first example
@@ -150,7 +151,8 @@ vignette("getting-started", package = "validatoR")
 
 As for any R package, each function comes with its own help page with
 every argument explained, in R
-([`?rebase_ebv`](https://bonifazi.github.io/validatoR/reference/rebase_ebv.md),
+([`?read_mixvalidate`](https://bonifazi.github.io/validatoR/reference/read_mixvalidate.md),
+[`?rebase_ebv`](https://bonifazi.github.io/validatoR/reference/rebase_ebv.md),
 [`?validate_lr`](https://bonifazi.github.io/validatoR/reference/validate_lr.md),
 [`?validate_lr_by_group`](https://bonifazi.github.io/validatoR/reference/validate_lr_by_group.md)
 and

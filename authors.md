@@ -11,13 +11,13 @@ Source:
 [`DESCRIPTION`](https://github.com/bonifazi/validatoR/blob/main/DESCRIPTION)
 
 Bonifazi R (2026). *validatoR: Validation of (Genomic) Prediction
-Models*. R package version 0.0.9.9000,
+Models*. R package version 0.0.10,
 <https://github.com/bonifazi/validatoR>.
 
     @Manual{,
       title = {validatoR: Validation of (Genomic) Prediction Models},
       author = {Renzo Bonifazi},
       year = {2026},
-      note = {R package version 0.0.9.9000},
+      note = {R package version 0.0.10},
       url = {https://github.com/bonifazi/validatoR},
     }

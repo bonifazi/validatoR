@@ -16,8 +16,8 @@ run, and it explains only what is specific to the package.
 The validation animals are the animals whose EBVs you validate, for
 example the youngest generation. The LR method assumes that the
 evaluation accounts for selection and that the validation set is large
-and diverse (see Further reading). All three functions can also return a
-plot.
+and diverse (see Further reading). Each of these functions can also
+return a plot.
 
 ## The example data
 

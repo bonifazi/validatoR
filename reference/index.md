@@ -1,5 +1,10 @@
 # Package index
 
+## Read MiXBLUP output
+
+- [`read_mixvalidate()`](https://bonifazi.github.io/validatoR/reference/read_mixvalidate.md)
+  : Read the validation data written by MiXValidate
+
 ## Rebase EBVs
 
 - [`rebase_ebv()`](https://bonifazi.github.io/validatoR/reference/rebase_ebv.md)
