@@ -15,8 +15,8 @@
 <script src="deps/bootstrap-5.3.8/bootstrap.bundle.min.js"></script><link href="deps/font-awesome-6.5.2/css/all.min.css" rel="stylesheet">
 <link href="deps/font-awesome-6.5.2/css/v4-shims.min.css" rel="stylesheet">
 <script src="deps/headroom-0.11.0/headroom.min.js"></script><script src="deps/headroom-0.11.0/jQuery.headroom.min.js"></script><script src="deps/bootstrap-toc-1.0.1/bootstrap-toc.min.js"></script><script src="deps/clipboard.js-2.0.11/clipboard.min.js"></script><script src="deps/search-1.0.0/autocomplete.jquery.min.js"></script><script src="deps/search-1.0.0/fuse.min.js"></script><script src="deps/search-1.0.0/mark.min.js"></script><!-- pkgdown --><script src="pkgdown.js"></script><meta property="og:title" content="Validation of (Genomic) Prediction Models">
-<meta name="description" content="Tools for validating (genomic) prediction models in animal breeding: the LR method, validation against a target, rebasing of EBVs, and a reader for the output of MiXValidate.">
-<meta property="og:description" content="Tools for validating (genomic) prediction models in animal breeding: the LR method, validation against a target, rebasing of EBVs, and a reader for the output of MiXValidate.">
+<meta name="description" content="Tools for validating (genomic) prediction models in animal breeding: the LR method, validation against a target, rebasing of EBVs, and readers for the output of MiXBLUP and MiXValidate.">
+<meta property="og:description" content="Tools for validating (genomic) prediction models in animal breeding: the LR method, validation against a target, rebasing of EBVs, and readers for the output of MiXBLUP and MiXValidate.">
 <meta property="og:image" content="https://bonifazi.github.io/validatoR/logo.png">
 <style>
 /* put the contents panel on the left of the article, on wide screens */
@@ -36,7 +36,7 @@
 
     <a class="navbar-brand me-2" href="index.html">validatoR</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.0.10</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.0.11</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -104,6 +104,10 @@
 <td align="left"><code><a href="reference/read_mixvalidate.html">read_mixvalidate()</a></code></td>
 </tr>
 <tr>
+<td align="left">A file of MiXBLUP with the EBVs of all animals (<code>Solani.out</code>, or <code>ValSolaniPartial.txt</code> and <code>ValSolaniWhole.txt</code> of MiXValidate), and you want them in R</td>
+<td align="left"><code><a href="reference/read_solani.html">read_solani()</a></code></td>
+</tr>
+<tr>
 <td align="left">EBVs on different bases that must be put on the same base before you compare or validate them</td>
 <td align="left"><code><a href="reference/rebase_ebv.html">rebase_ebv()</a></code></td>
 </tr>
@@ -137,16 +141,16 @@
 Install a specific release, or without GitHub access
 </summary><p>To install exactly one release, the “release” badge above, add its tag after the <code>@</code>. The tags are listed on the <a href="https://github.com/bonifazi/validatoR/releases" class="external-link">Releases page</a>. The files on a release give the same version as its tag:</p>
 <div class="sourceCode" id="cb3"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="fu">pak</span><span class="fu">::</span><span class="fu"><a href="https://pak.r-lib.org/reference/pak.html" class="external-link">pak</a></span><span class="op">(</span><span class="st">"bonifazi/validatoR@v0.0.10-beta"</span><span class="op">)</span></span></code></pre></div>
+<code class="sourceCode R"><span><span class="fu">pak</span><span class="fu">::</span><span class="fu"><a href="https://pak.r-lib.org/reference/pak.html" class="external-link">pak</a></span><span class="op">(</span><span class="st">"bonifazi/validatoR@v0.0.11-beta"</span><span class="op">)</span></span></code></pre></div>
 <p>You can also download a file from the Releases page and install it from disk. The source tarball (<code>.tar.gz</code>) works on Windows, Linux and macOS, and the binary (<code>.zip</code>) is a shortcut for Windows. Installing from a file does not install the packages validatoR depends on, so install them first:</p>
 <div class="sourceCode" id="cb4"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/utils/install.packages.html" class="external-link">install.packages</a></span><span class="op">(</span><span class="st">"ggplot2"</span><span class="op">)</span></span>
 <span></span>
 <span><span class="co"># source tarball, any system</span></span>
-<span><span class="fu"><a href="https://rdrr.io/r/utils/install.packages.html" class="external-link">install.packages</a></span><span class="op">(</span><span class="st">"validatoR_0.0.10.tar.gz"</span>, repos <span class="op">=</span> <span class="cn">NULL</span>, type <span class="op">=</span> <span class="st">"source"</span><span class="op">)</span></span>
+<span><span class="fu"><a href="https://rdrr.io/r/utils/install.packages.html" class="external-link">install.packages</a></span><span class="op">(</span><span class="st">"validatoR_0.0.11.tar.gz"</span>, repos <span class="op">=</span> <span class="cn">NULL</span>, type <span class="op">=</span> <span class="st">"source"</span><span class="op">)</span></span>
 <span></span>
 <span><span class="co"># binary, Windows only</span></span>
-<span><span class="fu"><a href="https://rdrr.io/r/utils/install.packages.html" class="external-link">install.packages</a></span><span class="op">(</span><span class="st">"validatoR_0.0.10.zip"</span>, repos <span class="op">=</span> <span class="cn">NULL</span>, type <span class="op">=</span> <span class="st">"win.binary"</span><span class="op">)</span></span></code></pre></div>
+<span><span class="fu"><a href="https://rdrr.io/r/utils/install.packages.html" class="external-link">install.packages</a></span><span class="op">(</span><span class="st">"validatoR_0.0.11.zip"</span>, repos <span class="op">=</span> <span class="cn">NULL</span>, type <span class="op">=</span> <span class="st">"win.binary"</span><span class="op">)</span></span></code></pre></div>
 </details>
 </div>
 <div class="section level2">
@@ -180,7 +184,7 @@ Install a specific release, or without GitHub access
 <p>The <a href="https://bonifazi.github.io/validatoR/articles/getting-started.html">Getting started</a> guide on the website walks you through each function step by step, with standard errors, plots and validation groups. Once the package is installed, the same guide is also available in R:</p>
 <div class="sourceCode" id="cb6"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/utils/vignette.html" class="external-link">vignette</a></span><span class="op">(</span><span class="st">"getting-started"</span>, package <span class="op">=</span> <span class="st">"validatoR"</span><span class="op">)</span></span></code></pre></div>
-<p>As for any R package, each function comes with its own help page with every argument explained, in R (<code><a href="reference/read_mixvalidate.html">?read_mixvalidate</a></code>, <code><a href="reference/rebase_ebv.html">?rebase_ebv</a></code>, <code><a href="reference/validate_lr.html">?validate_lr</a></code>, <code><a href="reference/validate_lr_by_group.html">?validate_lr_by_group</a></code> and <code><a href="reference/validate_prediction.html">?validate_prediction</a></code>) and on the <a href="https://bonifazi.github.io/validatoR/reference/index.html">website</a>.</p>
+<p>As for any R package, each function comes with its own help page with every argument explained, in R (for example <code><a href="reference/validate_lr.html">?validate_lr</a></code> or <code><a href="reference/read_mixvalidate.html">?read_mixvalidate</a></code>) and on the <a href="https://bonifazi.github.io/validatoR/reference/index.html">website</a>.</p>
 <p>What changed between versions is listed in <a href="NEWS.html">NEWS.md</a>.</p>
 </div>
 <div class="section level2">

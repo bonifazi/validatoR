@@ -15,7 +15,7 @@
 
     <a class="navbar-brand me-2" href="../index.html">validatoR</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.0.10</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.0.11</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -41,9 +41,28 @@
 <div class="row">
   <main id="main" class="col-md-9"><div class="page-header">
       <img src="../logo.png" class="logo" alt=""><h1>Changelog</h1>
-      <small>Source: <a href="https://github.com/bonifazi/validatoR/blob/v0.0.10-beta/NEWS.md" class="external-link"><code>NEWS.md</code></a></small>
+      <small>Source: <a href="https://github.com/bonifazi/validatoR/blob/main/NEWS.md" class="external-link"><code>NEWS.md</code></a></small>
     </div>
 
+    <div class="section level2">
+<h2 class="pkg-version" data-toc-text="0.0.11" id="validator-0011">validatoR 0.0.11<a class="anchor" aria-label="anchor" href="#validator-0011"></a></h2>
+<div class="section level3">
+<h3 id="new-features-0-0-11">New features<a class="anchor" aria-label="anchor" href="#new-features-0-0-11"></a></h3>
+<ul><li>added <code><a href="../reference/read_solani.html">read_solani()</a></code> to read the solutions of the animals written by MiXBLUP (<code>Solani.out</code>, and <code>ValSolaniPartial.txt</code> and <code>ValSolaniWhole.txt</code> of MiXValidate)</li>
+</ul></div>
+<div class="section level3">
+<h3 id="improvements-0-0-11">Improvements<a class="anchor" aria-label="anchor" href="#improvements-0-0-11"></a></h3>
+<ul><li>named the path to the file in the error messages of <code><a href="../reference/read_mixvalidate.html">read_mixvalidate()</a></code> and <code><a href="../reference/read_solani.html">read_solani()</a></code>, so that a file read in a loop can be found</li>
+</ul></div>
+<div class="section level3">
+<h3 id="documentation-0-0-11">Documentation<a class="anchor" aria-label="anchor" href="#documentation-0-0-11"></a></h3>
+<ul><li>added a section on reading MiXBLUP output to the “Getting started” vignette, and the two readers to its table of functions</li>
+</ul></div>
+<div class="section level3">
+<h3 id="internal-0-0-11">Internal<a class="anchor" aria-label="anchor" href="#internal-0-0-11"></a></h3>
+<ul><li>added the partial and whole solutions of the MiXValidate subset to <code>inst/extdata/mixvalidate/</code>, built by <code>data-raw/solani_subset.R</code>, for the example and the tests</li>
+</ul></div>
+</div>
     <div class="section level2">
 <h2 class="pkg-version" data-toc-text="0.0.10" id="validator-0010">validatoR 0.0.10<a class="anchor" aria-label="anchor" href="#validator-0010"></a></h2>
 <div class="section level3">

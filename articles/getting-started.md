@@ -8,6 +8,8 @@ run, and it explains only what is specific to the package.
 
 | You have | You want | Use |
 |:---|:---|:---|
+| The `LogValidationData.txt` file written by MiXValidate | Its partial and whole EBVs in R, one row per animal and trait | [`read_mixvalidate()`](https://bonifazi.github.io/validatoR/reference/read_mixvalidate.md) |
+| A MiXBLUP file with the EBVs of all animals (`Solani.out`, or `ValSolaniPartial.txt` and `ValSolaniWhole.txt` of MiXValidate) | The EBVs in R, one row per animal and one column per trait | [`read_solani()`](https://bonifazi.github.io/validatoR/reference/read_solani.md) |
 | EBVs expressed on different bases | EBVs on a common base, before you compare or validate them | [`rebase_ebv()`](https://bonifazi.github.io/validatoR/reference/rebase_ebv.md) |
 | Two evaluations of the same animals: a partial one, which leaves out the records of the validation animals, and a whole one, which uses all records | The level bias, the dispersion bias, the accuracy of the partial EBVs (the LR method), and the ratio of accuracies | [`validate_lr()`](https://bonifazi.github.io/validatoR/reference/validate_lr.md) |
 | Two evaluations as above, and groups of animals such as cohorts, herds or sexes | The same statistics for each group, in one table | [`validate_lr_by_group()`](https://bonifazi.github.io/validatoR/reference/validate_lr_by_group.md) |
@@ -540,6 +542,97 @@ res_pred_group$plot
 coloured by
 cohort.](getting-started_files/figure-html/prediction-group-1.png)
 
+## Reading MiXBLUP output
+
+MiXValidate runs MiXBLUP twice, with all records (whole) and with the
+records of the validation animals left out (partial), and writes the
+EBVs in two kinds of files. `LogValidationData.txt` has the partial and
+whole EBVs of the validation animals only, with their number of records.
+`ValSolaniPartial.txt` and `ValSolaniWhole.txt` have the EBVs of all
+animals in the pedigree, which you need to validate other groups (for
+example the parents of the validation animals) or to rebase the EBVs.
+The package ships a small sample of a MiXValidate run of a simulated
+dataset: two traits, `ww_pop1` and `ww_pop2`, and 300 validation animals
+per trait, 150 of them with records.
+
+``` r
+
+# find the folder with the sample of a MiXValidate run that ships with validatoR
+folder <- system.file("extdata", "mixvalidate", package = "validatoR")
+
+# read the partial and whole EBVs of the validation animals, one row per animal and trait
+ebv <- read_mixvalidate(file.path(folder, "LogValidationData.txt"))
+head(ebv)
+#>   effect   trait      id n_records  partial    whole
+#> 1 animID ww_pop1 1226829         1 151.3546 136.5423
+#> 2 animID ww_pop1 1226893         1 146.1756 143.9653
+#> 3 animID ww_pop1 1226914         1 150.2996 142.6763
+#> 4 animID ww_pop1 1227024         1 110.2726 127.4673
+#> 5 animID ww_pop1 1227026         1 149.6046 161.8613
+#> 6 animID ww_pop1 1227067         1 146.4916 148.4833
+```
+
+The Solani files have no header. MiXBLUP prints the order of their
+columns in `MiXBLUP.log`, under “Order of solutions in Solani file”, and
+`traits` names the EBV columns in that order.
+
+``` r
+
+# read the partial and whole EBVs of all animals, one column per trait
+traits <- c("ww_pop1", "ww_pop2")
+partial_mix <- read_solani(
+  file.path(folder, "ValSolaniPartial.txt"),
+  traits = traits
+)
+whole_mix <- read_solani(
+  file.path(folder, "ValSolaniWhole.txt"),
+  traits = traits
+)
+head(partial_mix)
+#>        id  ww_pop1  ww_pop2
+#> 1 1226829 151.3546  83.6927
+#> 2 1226893 146.1756  90.9031
+#> 3 1226914 150.2996  88.6220
+#> 4 1227024 110.2726 133.5623
+#> 5 1227026 149.6046  80.5705
+#> 6 1227067 146.4916  83.4204
+```
+
+To validate a trait, keep the validation animals with records for that
+trait and pass the EBVs of that trait to
+[`validate_lr()`](https://bonifazi.github.io/validatoR/reference/validate_lr.md).
+The genetic variance of `ww_pop1` is 300 in the parameter file of the
+run. The sample has no inbreeding coefficients, so the average
+inbreeding is set to 0.
+
+``` r
+
+# find the validation animals with records for ww_pop1
+ids <- ebv$id[ebv$trait == "ww_pop1" & ebv$n_records >= 1L]
+
+# validate the EBVs of ww_pop1 of these animals
+res_mix <- validate_lr(
+  partial_mix[partial_mix$id %in% ids, c("id", "ww_pop1")],
+  whole_mix[whole_mix$id %in% ids, c("id", "ww_pop1")],
+  var_a = 300,
+  average_inbreeding = 0
+)
+res_mix$stats
+#>                        value
+#> n                        150
+#> level_bias           -0.5129
+#> level_bias_in_GSD   -0.02961
+#> dispersion_bias       0.4657
+#> accuracy_partial      0.4232
+#> average_inbreeding         0
+#> var_a                    300
+#> rho                   0.5211
+#> inc_acc                1.919
+```
+
+The statistics come from 150 animals of a sample, so they are not those
+of the full run.
+
 ## Messages and errors
 
 The functions stop with a message when an input cannot be used.
@@ -555,12 +648,10 @@ res_left_out <- validate_lr(partial[1:1990, ], whole)
 
 ## Further reading
 
-Each function has a help page that describes every argument:
-[`?rebase_ebv`](https://bonifazi.github.io/validatoR/reference/rebase_ebv.md),
-[`?validate_lr`](https://bonifazi.github.io/validatoR/reference/validate_lr.md),
-[`?validate_lr_by_group`](https://bonifazi.github.io/validatoR/reference/validate_lr_by_group.md)
-and
-[`?validate_prediction`](https://bonifazi.github.io/validatoR/reference/validate_prediction.md).
+Each function has a help page that describes every argument, for example
+[`?validate_lr`](https://bonifazi.github.io/validatoR/reference/validate_lr.md)
+or
+[`?read_solani`](https://bonifazi.github.io/validatoR/reference/read_solani.md).
 
 The LR method is described in Legarra, A. and Reverter, A. (2018).
 Semi-parametric estimates of population accuracy and bias of predictions

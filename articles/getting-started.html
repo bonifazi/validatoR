@@ -33,7 +33,7 @@
 
     <a class="navbar-brand me-2" href="../index.html">validatoR</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.0.10</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.0.11</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -72,7 +72,7 @@
       <img src="../logo.png" class="logo" alt=""><h1>Getting started with validatoR</h1>
             
       
-      <small class="dont-index">Source: <a href="https://github.com/bonifazi/validatoR/blob/v0.0.10-beta/vignettes/getting-started.Rmd" class="external-link"><code>vignettes/getting-started.Rmd</code></a></small>
+      <small class="dont-index">Source: <a href="https://github.com/bonifazi/validatoR/blob/main/vignettes/getting-started.Rmd" class="external-link"><code>vignettes/getting-started.Rmd</code></a></small>
       <div class="d-none name"><code>getting-started.Rmd</code></div>
     </div>
 
@@ -96,6 +96,21 @@ run, and it explains only what is specific to the package.</p>
 <th align="left">Use</th>
 </tr></thead>
 <tbody>
+<tr class="odd">
+<td align="left">The <code>LogValidationData.txt</code> file written by
+MiXValidate</td>
+<td align="left">Its partial and whole EBVs in R, one row per animal and
+trait</td>
+<td align="left"><code><a href="../reference/read_mixvalidate.html">read_mixvalidate()</a></code></td>
+</tr>
+<tr class="even">
+<td align="left">A MiXBLUP file with the EBVs of all animals
+(<code>Solani.out</code>, or <code>ValSolaniPartial.txt</code> and
+<code>ValSolaniWhole.txt</code> of MiXValidate)</td>
+<td align="left">The EBVs in R, one row per animal and one column per
+trait</td>
+<td align="left"><code><a href="../reference/read_solani.html">read_solani()</a></code></td>
+</tr>
 <tr class="odd">
 <td align="left">EBVs expressed on different bases</td>
 <td align="left">EBVs on a common base, before you compare or validate
@@ -665,22 +680,100 @@ not change.</p>
 <p><img src="getting-started_files/figure-html/prediction-group-1.png" class="r-plt" alt="Scatter plot of the phenotype on the partial EBVs, with the points coloured by cohort." width="576" style="display: block; margin: auto;"></p>
 </div>
 <div class="section level2">
+<h2 id="reading-mixblup-output">Reading MiXBLUP output<a class="anchor" aria-label="anchor" href="#reading-mixblup-output"></a>
+</h2>
+<p>MiXValidate runs MiXBLUP twice, with all records (whole) and with the
+records of the validation animals left out (partial), and writes the
+EBVs in two kinds of files. <code>LogValidationData.txt</code> has the
+partial and whole EBVs of the validation animals only, with their number
+of records. <code>ValSolaniPartial.txt</code> and
+<code>ValSolaniWhole.txt</code> have the EBVs of all animals in the
+pedigree, which you need to validate other groups (for example the
+parents of the validation animals) or to rebase the EBVs. The package
+ships a small sample of a MiXValidate run of a simulated dataset: two
+traits, <code>ww_pop1</code> and <code>ww_pop2</code>, and 300
+validation animals per trait, 150 of them with records.</p>
+<div class="sourceCode" id="cb16"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="co"># find the folder with the sample of a MiXValidate run that ships with validatoR</span></span>
+<span><span class="va">folder</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/system.file.html" class="external-link">system.file</a></span><span class="op">(</span><span class="st">"extdata"</span>, <span class="st">"mixvalidate"</span>, package <span class="op">=</span> <span class="st">"validatoR"</span><span class="op">)</span></span>
+<span></span>
+<span><span class="co"># read the partial and whole EBVs of the validation animals, one row per animal and trait</span></span>
+<span><span class="va">ebv</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/read_mixvalidate.html">read_mixvalidate</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/file.path.html" class="external-link">file.path</a></span><span class="op">(</span><span class="va">folder</span>, <span class="st">"LogValidationData.txt"</span><span class="op">)</span><span class="op">)</span></span>
+<span><span class="fu"><a href="https://rdrr.io/r/utils/head.html" class="external-link">head</a></span><span class="op">(</span><span class="va">ebv</span><span class="op">)</span></span>
+<span><span class="co">#&gt;   effect   trait      id n_records  partial    whole</span></span>
+<span><span class="co">#&gt; 1 animID ww_pop1 1226829         1 151.3546 136.5423</span></span>
+<span><span class="co">#&gt; 2 animID ww_pop1 1226893         1 146.1756 143.9653</span></span>
+<span><span class="co">#&gt; 3 animID ww_pop1 1226914         1 150.2996 142.6763</span></span>
+<span><span class="co">#&gt; 4 animID ww_pop1 1227024         1 110.2726 127.4673</span></span>
+<span><span class="co">#&gt; 5 animID ww_pop1 1227026         1 149.6046 161.8613</span></span>
+<span><span class="co">#&gt; 6 animID ww_pop1 1227067         1 146.4916 148.4833</span></span></code></pre></div>
+<p>The Solani files have no header. MiXBLUP prints the order of their
+columns in <code>MiXBLUP.log</code>, under “Order of solutions in Solani
+file”, and <code>traits</code> names the EBV columns in that order.</p>
+<div class="sourceCode" id="cb17"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="co"># read the partial and whole EBVs of all animals, one column per trait</span></span>
+<span><span class="va">traits</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"ww_pop1"</span>, <span class="st">"ww_pop2"</span><span class="op">)</span></span>
+<span><span class="va">partial_mix</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/read_solani.html">read_solani</a></span><span class="op">(</span></span>
+<span>  <span class="fu"><a href="https://rdrr.io/r/base/file.path.html" class="external-link">file.path</a></span><span class="op">(</span><span class="va">folder</span>, <span class="st">"ValSolaniPartial.txt"</span><span class="op">)</span>,</span>
+<span>  traits <span class="op">=</span> <span class="va">traits</span></span>
+<span><span class="op">)</span></span>
+<span><span class="va">whole_mix</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/read_solani.html">read_solani</a></span><span class="op">(</span></span>
+<span>  <span class="fu"><a href="https://rdrr.io/r/base/file.path.html" class="external-link">file.path</a></span><span class="op">(</span><span class="va">folder</span>, <span class="st">"ValSolaniWhole.txt"</span><span class="op">)</span>,</span>
+<span>  traits <span class="op">=</span> <span class="va">traits</span></span>
+<span><span class="op">)</span></span>
+<span><span class="fu"><a href="https://rdrr.io/r/utils/head.html" class="external-link">head</a></span><span class="op">(</span><span class="va">partial_mix</span><span class="op">)</span></span>
+<span><span class="co">#&gt;        id  ww_pop1  ww_pop2</span></span>
+<span><span class="co">#&gt; 1 1226829 151.3546  83.6927</span></span>
+<span><span class="co">#&gt; 2 1226893 146.1756  90.9031</span></span>
+<span><span class="co">#&gt; 3 1226914 150.2996  88.6220</span></span>
+<span><span class="co">#&gt; 4 1227024 110.2726 133.5623</span></span>
+<span><span class="co">#&gt; 5 1227026 149.6046  80.5705</span></span>
+<span><span class="co">#&gt; 6 1227067 146.4916  83.4204</span></span></code></pre></div>
+<p>To validate a trait, keep the validation animals with records for
+that trait and pass the EBVs of that trait to
+<code><a href="../reference/validate_lr.html">validate_lr()</a></code>. The genetic variance of <code>ww_pop1</code>
+is 300 in the parameter file of the run. The sample has no inbreeding
+coefficients, so the average inbreeding is set to 0.</p>
+<div class="sourceCode" id="cb18"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="co"># find the validation animals with records for ww_pop1</span></span>
+<span><span class="va">ids</span> <span class="op">&lt;-</span> <span class="va">ebv</span><span class="op">$</span><span class="va">id</span><span class="op">[</span><span class="va">ebv</span><span class="op">$</span><span class="va">trait</span> <span class="op">==</span> <span class="st">"ww_pop1"</span> <span class="op">&amp;</span> <span class="va">ebv</span><span class="op">$</span><span class="va">n_records</span> <span class="op">&gt;=</span> <span class="fl">1L</span><span class="op">]</span></span>
+<span></span>
+<span><span class="co"># validate the EBVs of ww_pop1 of these animals</span></span>
+<span><span class="va">res_mix</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/validate_lr.html">validate_lr</a></span><span class="op">(</span></span>
+<span>  <span class="va">partial_mix</span><span class="op">[</span><span class="va">partial_mix</span><span class="op">$</span><span class="va">id</span> <span class="op"><a href="https://rdrr.io/r/base/match.html" class="external-link">%in%</a></span> <span class="va">ids</span>, <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"id"</span>, <span class="st">"ww_pop1"</span><span class="op">)</span><span class="op">]</span>,</span>
+<span>  <span class="va">whole_mix</span><span class="op">[</span><span class="va">whole_mix</span><span class="op">$</span><span class="va">id</span> <span class="op"><a href="https://rdrr.io/r/base/match.html" class="external-link">%in%</a></span> <span class="va">ids</span>, <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"id"</span>, <span class="st">"ww_pop1"</span><span class="op">)</span><span class="op">]</span>,</span>
+<span>  var_a <span class="op">=</span> <span class="fl">300</span>,</span>
+<span>  average_inbreeding <span class="op">=</span> <span class="fl">0</span></span>
+<span><span class="op">)</span></span>
+<span><span class="va">res_mix</span><span class="op">$</span><span class="va">stats</span></span>
+<span><span class="co">#&gt;                        value</span></span>
+<span><span class="co">#&gt; n                        150</span></span>
+<span><span class="co">#&gt; level_bias           -0.5129</span></span>
+<span><span class="co">#&gt; level_bias_in_GSD   -0.02961</span></span>
+<span><span class="co">#&gt; dispersion_bias       0.4657</span></span>
+<span><span class="co">#&gt; accuracy_partial      0.4232</span></span>
+<span><span class="co">#&gt; average_inbreeding         0</span></span>
+<span><span class="co">#&gt; var_a                    300</span></span>
+<span><span class="co">#&gt; rho                   0.5211</span></span>
+<span><span class="co">#&gt; inc_acc                1.919</span></span></code></pre></div>
+<p>The statistics come from 150 animals of a sample, so they are not
+those of the full run.</p>
+</div>
+<div class="section level2">
 <h2 id="messages-and-errors">Messages and errors<a class="anchor" aria-label="anchor" href="#messages-and-errors"></a>
 </h2>
 <p>The functions stop with a message when an input cannot be used.
 <code><a href="../reference/validate_lr.html">validate_lr()</a></code> leaves out animals found in only one of the
 two evaluations and reports how many:</p>
-<div class="sourceCode" id="cb16"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb19"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">res_left_out</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/validate_lr.html">validate_lr</a></span><span class="op">(</span><span class="va">partial</span><span class="op">[</span><span class="fl">1</span><span class="op">:</span><span class="fl">1990</span>, <span class="op">]</span>, <span class="va">whole</span><span class="op">)</span></span>
 <span><span class="co">#&gt; 10 animal(s) in `whole` are not in `partial` and were left out.</span></span></code></pre></div>
 </div>
 <div class="section level2">
 <h2 id="further-reading">Further reading<a class="anchor" aria-label="anchor" href="#further-reading"></a>
 </h2>
-<p>Each function has a help page that describes every argument:
-<code><a href="../reference/rebase_ebv.html">?rebase_ebv</a></code>, <code><a href="../reference/validate_lr.html">?validate_lr</a></code>,
-<code><a href="../reference/validate_lr_by_group.html">?validate_lr_by_group</a></code> and
-<code><a href="../reference/validate_prediction.html">?validate_prediction</a></code>.</p>
+<p>Each function has a help page that describes every argument, for
+example <code><a href="../reference/validate_lr.html">?validate_lr</a></code> or <code><a href="../reference/read_solani.html">?read_solani</a></code>.</p>
 <p>The LR method is described in Legarra, A. and Reverter, A. (2018).
 Semi-parametric estimates of population accuracy and bias of predictions
 of breeding values and future phenotypes using the LR method.

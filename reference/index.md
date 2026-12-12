@@ -4,6 +4,8 @@
 
 - [`read_mixvalidate()`](https://bonifazi.github.io/validatoR/reference/read_mixvalidate.md)
   : Read the validation data written by MiXValidate
+- [`read_solani()`](https://bonifazi.github.io/validatoR/reference/read_solani.md)
+  : Read the solutions of the animals written by MiXBLUP
 
 ## Rebase EBVs
 
