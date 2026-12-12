@@ -8,7 +8,7 @@
 \description{
 \if{html}{\figure{logo.png}{options: style='float: right' alt='logo' width='120'}}
 
-Tools for validating (genomic) prediction models in animal breeding: the LR method, validation against a target, rebasing of EBVs, and a reader for the output of MiXValidate.
+Tools for validating (genomic) prediction models in animal breeding: the LR method, validation against a target, rebasing of EBVs, and readers for the output of MiXBLUP and MiXValidate.
 }
 \seealso{
 Useful links:
