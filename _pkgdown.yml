@@ -24,7 +24,9 @@ navbar:
 
 reference:
   - title: Read MiXBLUP output
-    contents: read_mixvalidate
+    contents:
+      - read_mixvalidate
+      - read_solani
   - title: Rebase EBVs
     contents: rebase_ebv
   - title: Validate predictions
