@@ -64,7 +64,11 @@ read_mixvalidate <- function(file) {
   lines <- lines[nzchar(lines)]
 
   # split the lines into fields and find the header and data lines
-  fields <- strsplit(lines, "[[:space:]]+")
+  fields <- strsplit(
+    lines,
+    "[[:space:]]+", # split on one or more spaces
+    perl = TRUE
+  ) # perl = TRUE is faster than the default
   n_fields <- lengths(fields)
   is_header <- n_fields == 1L
   is_data <- n_fields == 6L
