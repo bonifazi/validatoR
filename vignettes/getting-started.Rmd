@@ -25,6 +25,8 @@ explains only what is specific to the package.
 
 | You have                                                                                                                                            | You want                                                                                                                                                        | Use                      |
 | :-------------------------------------------------------------------------------------------------------------------------------------------------- | :-------------------------------------------------------------------------------------------------------------------------------------------------------------- | :----------------------- |
+| The `LogValidationData.txt` file written by MiXValidate                                                                                             | Its partial and whole EBVs in R, one row per animal and trait                                                                                                   | `read_mixvalidate()`     |
+| A MiXBLUP file with the EBVs of all animals (`Solani.out`, or `ValSolaniPartial.txt` and `ValSolaniWhole.txt` of MiXValidate)                       | The EBVs in R, one row per animal and one column per trait                                                                                                      | `read_solani()`          |
 | EBVs expressed on different bases                                                                                                                   | EBVs on a common base, before you compare or validate them                                                                                                      | `rebase_ebv()`           |
 | Two evaluations of the same animals: a partial one, which leaves out the records of the validation animals, and a whole one, which uses all records | The level bias, the dispersion bias, the accuracy of the partial EBVs (the LR method), and the ratio of accuracies                                              | `validate_lr()`          |
 | Two evaluations as above, and groups of animals such as cohorts, herds or sexes                                                                     | The same statistics for each group, in one table                                                                                                                | `validate_lr_by_group()` |
@@ -384,6 +386,67 @@ res_pred_group <- validate_prediction(
 res_pred_group$plot
 ```
 
+## Reading MiXBLUP output
+
+MiXValidate runs MiXBLUP twice, with all records (whole) and with the records of
+the validation animals left out (partial), and writes the EBVs in two kinds of
+files. `LogValidationData.txt` has the partial and whole EBVs of the validation
+animals only, with their number of records. `ValSolaniPartial.txt` and
+`ValSolaniWhole.txt` have the EBVs of all animals in the pedigree, which you
+need to validate other groups (for example the parents of the validation
+animals) or to rebase the EBVs. The package ships a small sample of a
+MiXValidate run of a simulated dataset: two traits, `ww_pop1` and `ww_pop2`, and
+300 validation animals per trait, 150 of them with records.
+
+```{r read-mixvalidate}
+# find the folder with the sample of a MiXValidate run that ships with validatoR
+folder <- system.file("extdata", "mixvalidate", package = "validatoR")
+
+# read the partial and whole EBVs of the validation animals, one row per animal and trait
+ebv <- read_mixvalidate(file.path(folder, "LogValidationData.txt"))
+head(ebv)
+```
+
+The Solani files have no header. MiXBLUP prints the order of their columns in
+`MiXBLUP.log`, under "Order of solutions in Solani file", and `traits` names the
+EBV columns in that order.
+
+```{r read-solani}
+# read the partial and whole EBVs of all animals, one column per trait
+traits <- c("ww_pop1", "ww_pop2")
+partial_mix <- read_solani(
+  file.path(folder, "ValSolaniPartial.txt"),
+  traits = traits
+)
+whole_mix <- read_solani(
+  file.path(folder, "ValSolaniWhole.txt"),
+  traits = traits
+)
+head(partial_mix)
+```
+
+To validate a trait, keep the validation animals with records for that trait
+and pass the EBVs of that trait to `validate_lr()`. The genetic variance of
+`ww_pop1` is 300 in the parameter file of the run. The sample has no
+inbreeding coefficients, so the average inbreeding is set to 0.
+
+```{r validate-mixblup}
+# find the validation animals with records for ww_pop1
+ids <- ebv$id[ebv$trait == "ww_pop1" & ebv$n_records >= 1L]
+
+# validate the EBVs of ww_pop1 of these animals
+res_mix <- validate_lr(
+  partial_mix[partial_mix$id %in% ids, c("id", "ww_pop1")],
+  whole_mix[whole_mix$id %in% ids, c("id", "ww_pop1")],
+  var_a = 300,
+  average_inbreeding = 0
+)
+res_mix$stats
+```
+
+The statistics come from 150 animals of a sample, so they are not those of the
+full run.
+
 ## Messages and errors
 
 The functions stop with a message when an input cannot be used. `validate_lr()`
@@ -396,8 +459,8 @@ res_left_out <- validate_lr(partial[1:1990, ], whole)
 
 ## Further reading
 
-Each function has a help page that describes every argument: `?rebase_ebv`,
-`?validate_lr`, `?validate_lr_by_group` and `?validate_prediction`.
+Each function has a help page that describes every argument, for example
+`?validate_lr` or `?read_solani`.
 
 The LR method is described in Legarra, A. and Reverter, A. (2018). Semi-parametric
 estimates of population accuracy and bias of predictions of breeding values and
