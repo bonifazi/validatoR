@@ -44,11 +44,17 @@ test_that("a wrong or missing file gives an error", {
   expect_error(read_mixvalidate(1), "single path")
   expect_error(read_mixvalidate(NA_character_), "single path")
   expect_error(read_mixvalidate("no_such_file.txt"), "existing file")
+  expect_error(
+    read_mixvalidate("no_such_file.txt"),
+    "no_such_file.txt was not found",
+    fixed = TRUE
+  )
 })
 
-test_that("a file without data gives an error", {
+test_that("a file without data gives an error that names the file", {
   file <- write_log(c(" animID_ww_pop1      ", " "))
   expect_error(read_mixvalidate(file), "does not contain any validation data")
+  expect_error(read_mixvalidate(file), basename(file), fixed = TRUE)
 })
 
 test_that("lines with the wrong number of fields give an error", {

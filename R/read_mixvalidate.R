@@ -55,8 +55,16 @@ read_mixvalidate <- function(file) {
     stop("`file` must be a single path to a file.", call. = FALSE)
   }
   if (!file.exists(file)) {
-    stop("`file` must be the path to an existing file.", call. = FALSE)
+    stop(
+      "`file` must be the path to an existing file: ",
+      file,
+      " was not found.",
+      call. = FALSE
+    )
   }
+
+  # write the path to the file in the error messages, so that the file is known when several files are read in a loop
+  file_label <- paste0("`file` (", file, ")")
 
   # read the lines of the file
   lines <- trimws(readLines(file, warn = FALSE))
@@ -73,11 +81,12 @@ read_mixvalidate <- function(file) {
   is_header <- n_fields == 1L
   is_data <- n_fields == 6L
   if (!any(is_data)) {
-    stop("`file` does not contain any validation data.", call. = FALSE)
+    stop(file_label, " does not contain any validation data.", call. = FALSE)
   }
   if (!all(is_header | is_data) || !is_header[1L]) {
     stop(
-      "`file` does not have the layout of a LogValidationData.txt file: ",
+      file_label,
+      " does not have the layout of a LogValidationData.txt file: ",
       "each block must start with a header line followed by lines with ",
       "6 fields.",
       call. = FALSE
@@ -101,7 +110,8 @@ read_mixvalidate <- function(file) {
   )
   if (anyNA(out$n_records) || anyNA(out$partial) || anyNA(out$whole)) {
     stop(
-      "`file` has values that are not numbers in the fields for the number ",
+      file_label,
+      " has values that are not numbers in the fields for the number ",
       "of records and the EBV.",
       call. = FALSE
     )
@@ -111,7 +121,8 @@ read_mixvalidate <- function(file) {
   block_header <- lines[is_header][cumsum(is_header)[is_data]]
   if (any(block_header != paste(out$effect, out$trait, sep = "_"))) {
     stop(
-      "`file` does not have the layout of a LogValidationData.txt file: ",
+      file_label,
+      " does not have the layout of a LogValidationData.txt file: ",
       "the header of a block must be the effect and the trait joined by an ",
       "underscore.",
       call. = FALSE
