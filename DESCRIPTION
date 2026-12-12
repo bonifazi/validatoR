@@ -1,12 +1,12 @@
 Package: validatoR
 Title: Validation of (Genomic) Prediction Models
-Version: 0.0.10
+Version: 0.0.11
 Authors@R:
     person("Renzo", "Bonifazi", , "renzo.bonifazi@outlook.it", role = c("aut", "cre"),
            comment = c(ORCID = "0000-0002-1794-4708"))
 Description: Tools for validating (genomic) prediction models in animal
     breeding: the LR method, validation against a target, rebasing of
-    EBVs, and a reader for the output of MiXValidate.
+    EBVs, and readers for the output of MiXBLUP and MiXValidate.
 License: MIT + file LICENSE
 URL: https://github.com/bonifazi/validatoR, https://bonifazi.github.io/validatoR/
 BugReports: https://github.com/bonifazi/validatoR/issues
@@ -24,7 +24,8 @@ Imports:
     boot,
     ggplot2,
     parallel,
-    stats
-Depends: 
+    stats,
+    utils
+Depends:
     R (>= 3.5)
 LazyData: true

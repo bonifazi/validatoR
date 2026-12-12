@@ -1,3 +1,17 @@
+# validatoR 0.0.11
+
+## New features
+- added `read_solani()` to read the solutions of the animals written by MiXBLUP (`Solani.out`, and `ValSolaniPartial.txt` and `ValSolaniWhole.txt` of MiXValidate)
+
+## Improvements
+- named the path to the file in the error messages of `read_mixvalidate()` and `read_solani()`, so that a file read in a loop can be found
+
+## Documentation
+- added a section on reading MiXBLUP output to the "Getting started" vignette, and the two readers to its table of functions
+
+## Internal
+- added the partial and whole solutions of the MiXValidate subset to `inst/extdata/mixvalidate/`, built by `data-raw/solani_subset.R`, for the example and the tests
+
 # validatoR 0.0.10
 
 ## Breaking changes
